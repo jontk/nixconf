@@ -107,6 +107,7 @@
     google-cloud-sdk
     azure-cli
     doctl
+    hcloud
 
     # Infrastructure as code
     terraform
@@ -180,6 +181,10 @@
 
     # GUI Applications (NixOS only)
   ] ++ lib.optionals isNixOS [
+    # Cluster CLIs pinned to cluster versions (overlays/custom-packages.nix)
+    talosctl-bin
+    cilium-cli-bin
+
     # Linux-only system tools
     iotop
     nethogs

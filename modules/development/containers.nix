@@ -441,7 +441,7 @@ in
       webapp = {
         services = {
           frontend = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/node:22-alpine";
+            image = "docker.io/node:22-alpine";
             working_dir = "/app";
             volumes = [ "./frontend:/app" "frontend_modules:/app/node_modules" ];
             ports = [ "3000:3000" ];
@@ -452,7 +452,7 @@ in
           };
           
           backend = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/node:22-alpine";
+            image = "docker.io/node:22-alpine";
             working_dir = "/app";
             volumes = [ "./backend:/app" "backend_modules:/app/node_modules" ];
             ports = [ "5000:5000" ];
@@ -466,7 +466,7 @@ in
           };
           
           postgres = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/postgres:15-alpine";
+            image = "docker.io/postgres:15-alpine";
             environment = {
               POSTGRES_USER = "developer";
               POSTGRES_PASSWORD = "developer";
@@ -477,12 +477,12 @@ in
           };
           
           redis = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/redis:7-alpine";
+            image = "docker.io/redis:7-alpine";
             ports = [ "6379:6379" ];
           };
           
           nginx = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/nginx:alpine";
+            image = "docker.io/nginx:alpine";
             ports = [ "80:80" ];
             volumes = [ "./nginx.conf:/etc/nginx/nginx.conf:ro" ];
             depends_on = [ "frontend" "backend" ];
@@ -505,7 +505,7 @@ in
       microservices = {
         services = {
           api-gateway = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/node:22-alpine";
+            image = "docker.io/node:22-alpine";
             ports = [ "8080:8080" ];
             environment = {
               SERVICE_DISCOVERY = "consul:8500";
@@ -513,13 +513,13 @@ in
           };
           
           consul = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/consul:latest";
+            image = "docker.io/consul:latest";
             ports = [ "8500:8500" ];
             command = "agent -dev -ui -client=0.0.0.0";
           };
           
           rabbitmq = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/rabbitmq:3-management-alpine";
+            image = "docker.io/rabbitmq:3-management-alpine";
             ports = [ "5672:5672" "15672:15672" ];
             environment = {
               RABBITMQ_DEFAULT_USER = "developer";
@@ -549,7 +549,7 @@ in
           };
           
           postgres = {
-            image = "harbor.dev.ar.jontk.com/dockerhub-proxy/postgres:15";
+            image = "docker.io/postgres:15";
             environment = {
               POSTGRES_USER = "analyst";
               POSTGRES_PASSWORD = "analyst";

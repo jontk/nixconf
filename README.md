@@ -46,7 +46,7 @@ nixconf/
 │   ├── development/          # Languages, tools, containers
 │   ├── remote-access/        # SSH, RustDesk, fail2ban
 │   ├── security/             # Firewall hardening, PAM
-│   ├── containers/           # k3s, ArgoCD, Harbor
+│   ├── containers/           # k3s, ArgoCD
 │   ├── networking/           # WireGuard, DNS, network config
 │   ├── monitoring/           # Prometheus, Grafana, Loki
 │   ├── services/             # Databases, web servers

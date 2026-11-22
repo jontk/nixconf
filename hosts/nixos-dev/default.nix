@@ -373,7 +373,7 @@
     enable = true;
     
     
-    # Local container registry for development (disabled - using Harbor)
+    # Local container registry for development (disabled)
     registry = {
       enable = false;
       port = 5000;
@@ -384,7 +384,7 @@
     kubernetes = {
       enable = true;
       
-      # Disable development registry (using Harbor instead)
+      # Disable development registry
       development.registry.enable = false;
       distribution = "k3s";
       role = "single"; # All-in-one for development

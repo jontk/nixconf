@@ -529,4 +529,31 @@ final: prev: {
         ;;
     esac
   '';
+
+  # Prebuilt CLIs pinned to the versions the clusters run (nixpkgs lags behind).
+  # Linux x86_64 only; bump version + hash together.
+  # talosctl should match the Talos version of the clusters it manages.
+  talosctl-bin = prev.stdenvNoCC.mkDerivation rec {
+    pname = "talosctl-bin";
+    version = "1.12.1";
+    src = prev.fetchurl {
+      url = "https://github.com/siderolabs/talos/releases/download/v${version}/talosctl-linux-amd64";
+      hash = "sha256-znvza5HoifBAZJq5Ydp2yN6CT1+zmZQX6I8yUk0EiqA=";
+    };
+    dontUnpack = true;
+    installPhase = "install -Dm755 $src $out/bin/talosctl";
+    meta.platforms = [ "x86_64-linux" ];
+  };
+
+  cilium-cli-bin = prev.stdenvNoCC.mkDerivation rec {
+    pname = "cilium-cli-bin";
+    version = "0.19.2";
+    src = prev.fetchurl {
+      url = "https://github.com/cilium/cilium-cli/releases/download/v${version}/cilium-linux-amd64.tar.gz";
+      hash = "sha256-qiXNJUJhQFFXMAjtGK231pf9eOSwNF24PRZQza9Ekt4=";
+    };
+    sourceRoot = ".";
+    installPhase = "install -Dm755 cilium $out/bin/cilium";
+    meta.platforms = [ "x86_64-linux" ];
+  };
 }

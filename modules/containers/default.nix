@@ -317,23 +317,11 @@ in
     environment.etc."rancher/k3s/registries.yaml" = mkIf cfg.kubernetes.enable {
       text = ''
         mirrors:
-          "harbor.dev.ar.jontk.com":
-            endpoint:
-              - "https://harbor.dev.ar.jontk.com"
           "localhost:5000":
             endpoint:
               - "http://localhost:5000"
-          "docker.io":
-            endpoint:
-              - "https://harbor.dev.ar.jontk.com"
-        
+
         configs:
-          "harbor.dev.ar.jontk.com":
-            auth:
-              username: "brokkr"
-              password: "REPLACE_WITH_HARBOR_PASSWORD"
-            tls:
-              insecure_skip_verify: false
           "localhost:5000":
             tls:
               insecure_skip_verify: true
