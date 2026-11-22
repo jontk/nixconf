@@ -225,6 +225,8 @@
           modules = [ ./users/jontk ];
           extraSpecialArgs = {
             inherit nix-vscode-extensions firefox-addons;
+            isNixOS = true;
+            isDarwin = false;
           };
         };
         "jontk@macos-laptop" = home-manager.lib.homeManagerConfiguration {
@@ -232,6 +234,8 @@
           modules = [ ./users/jontk ];
           extraSpecialArgs = {
             inherit nix-vscode-extensions firefox-addons;
+            isNixOS = false;
+            isDarwin = true;
           };
         };
       };

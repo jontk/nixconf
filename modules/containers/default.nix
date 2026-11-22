@@ -310,6 +310,9 @@ in
         ++ optional (cfg.kubernetes.networking.cni != "flannel") "--flannel-backend=none --disable-network-policy");
     };
     
+    # k3s needs more than the default 90s to report ready on this host
+    systemd.services.k3s.serviceConfig.TimeoutStartSec = mkIf (cfg.kubernetes.enable && cfg.kubernetes.distribution == "k3s") 900;
+
     # K3s additional configuration
     environment.etc."rancher/k3s/registries.yaml" = mkIf cfg.kubernetes.enable {
       text = ''

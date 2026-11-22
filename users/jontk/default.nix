@@ -136,6 +136,7 @@
 
     # Secrets management
     doppler
+    openbao
 
     # Productivity
     taskwarrior3

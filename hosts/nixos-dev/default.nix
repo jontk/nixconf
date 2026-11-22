@@ -217,6 +217,31 @@
         backend = "wpa_supplicant";
         macAddress = "random"; # Privacy
       };
+
+      # Declarative profile for the onboard 2.5GbE NIC (enp42s0).
+      # Without this, NM's DHCP client gave up (~45s of retries) before the
+      # switch finished its STP listening/learning delay, and ipv4.may-fail
+      # (NM default: true) let the connection report "connected" via IPv6
+      # only, leaving no IPv4 lease after every reboot until set manually.
+      ensureProfiles.profiles."Wired connection 1" = {
+        connection = {
+          id = "Wired connection 1";
+          uuid = "bd8c3aa3-2139-3ddb-bafe-e2b45ba78ecc";
+          type = "ethernet";
+          interface-name = "enp42s0";
+          autoconnect-priority = 0;
+        };
+        ethernet.auto-negotiate = true;
+        ipv4 = {
+          method = "auto";
+          dhcp-timeout = 60;
+          may-fail = false;
+        };
+        ipv6 = {
+          method = "auto";
+          addr-gen-mode = "stable-privacy";
+        };
+      };
     };
     
     # Firewall configuration
