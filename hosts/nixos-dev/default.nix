@@ -266,6 +266,10 @@
         5001  # Docker registry UI
         6443  # k3s API server
         10250 # Kubelet metrics
+        18080 # Development servers
+        18081 # Development servers
+        18082 # Development servers
+        15174 # Development servers
       ];
       allowedUDPPorts = [
         # mDNS
