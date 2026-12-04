@@ -53,6 +53,7 @@
   imports = [
     ./hardware-configuration.nix
     ./services.nix
+    ./nfs-export.nix
     ../../modules/common
     ../../modules/development
     ../../modules/desktop
@@ -189,14 +190,14 @@
     };
   };
 
-  # NFS network share from macrack1
+  # Shared export, served locally from /data/export (see nfs-export.nix, docs/nfs-export.md)
   fileSystems."/mnt/export" = {
-    device = "macrack1:/Users/Shared/export";
-    fsType = "nfs";
+    device = "/data/export";
+    fsType = "none";
     options = [
+      "bind"
       "nofail"
-      "x-systemd.automount"
-      "noatime"
+      "x-systemd.requires-mounts-for=/data"
     ];
   };
   
