@@ -24,10 +24,35 @@ Configuration: `hosts/nixos-dev/nfs-export.nix`.
 4. Point nixos-dev at the local copy: replace the `fileSystems."/mnt/export"`
    NFS entry in `hosts/nixos-dev/default.nix` with a bind mount
    (`device = "/data/export"; options = [ "bind" ];`) and rebuild.
-5. Mount on the Macs (test on one first):
-   `sudo mount -t nfs -o vers=4,resvport nixos-dev.ar.jontk.com:/data/export /Users/Shared/export`
+5. Mount on the Macs (see [Macs](#macs) below).
 6. Re-point Home Assistant's backups (see [Home Assistant](#home-assistant) below).
 7. Keep the old macrack1 folder read-only for a while as a fallback.
+
+## Macs
+
+The share is automounted at `/Users/Shared/export`, and `/mnt/export` links to it
+so paths match nixos-dev. When working over ssh, first enable System Settings →
+General → Sharing → Remote Login → "Allow full disk access for remote users";
+without it, ssh sessions get `Operation not permitted` on the share (and on
+`/etc/auto_master`). It gives ssh logins access to all files.
+
+```sh
+# autofs mount
+echo '/- auto_nfs -nobrowse,nosuid' | sudo tee -a /etc/auto_master
+echo '/System/Volumes/Data/Users/Shared/export -fstype=nfs,vers=4,resvport,rw nixos-dev.ar.jontk.com:/data/export' | sudo tee -a /etc/auto_nfs
+sudo automount -cv
+
+# /mnt/export (check /etc/synthetic.conf has no `mnt` line and ends with a newline;
+# the separator must be a tab)
+sudo mkdir -p /Users/Shared/mnt
+sudo ln -s /Users/Shared/export /Users/Shared/mnt/export
+printf 'mnt\tSystem/Volumes/Data/Users/Shared/mnt\n' | sudo tee -a /etc/synthetic.conf
+sudo /System/Library/Filesystems/apfs.fs/Contents/Resources/apfs.util -t   # applies without a reboot
+
+ls /mnt/export/jontk/src
+```
+
+macOS upgrades can reset `/etc/auto_master`; check it after one.
 
 ## Home Assistant
 
