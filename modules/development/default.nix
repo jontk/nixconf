@@ -224,6 +224,32 @@
         libglvnd
         libbsd
         libmd
+
+        # Prebuilt Chromium (Playwright/Puppeteer downloads)
+        nspr
+        dbus
+        cups
+        libdrm
+        libgbm
+        alsa-lib
+        pango
+        cairo
+        at-spi2-atk
+        at-spi2-core
+        atk
+        libxkbcommon
+        xorg.libxshmfence
+
+        # Prebuilt Godot and Blender (official Linux binaries)
+        fontconfig
+        vulkan-loader
+        wayland
+        libdecor
+        libpulseaudio
+        xorg.libXinerama
+        xorg.libXxf86vm
+        xorg.libSM
+        xorg.libICE
       ];
     };
   
